@@ -47,6 +47,8 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 const Navbar = () => {
+  const dispatch = useAppDispatch();
+  
   return (
     <AppBar position="static">
       <Toolbar>
@@ -72,10 +74,7 @@ const Navbar = () => {
           <StyledInputBase
             placeholder="Search products…"
             inputProps={{ 'aria-label': 'search' }}
-            onChange={(e) => {
-              const dispatch = useAppDispatch();
-              dispatch(setSearchQuery(e.target.value));
-            }}
+            onChange={(e) => dispatch(setSearchQuery(e.target.value))}
           />
         </Search>
 

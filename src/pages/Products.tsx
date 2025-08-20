@@ -22,7 +22,7 @@ import { fetchProducts, setCategory, setPriceRange, setSearchQuery } from '../fe
 
 const Products = () => {
   const dispatch = useAppDispatch();
-  const { filteredItems, loading, filters } = useAppSelector(state => state.products);
+  const { filteredItems, filters } = useAppSelector(state => state.products);
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState('default');
   
@@ -38,18 +38,6 @@ const Products = () => {
   const handlePageChange = (_event: React.ChangeEvent<unknown>, value: number) => {
     setPage(value);
     window.scrollTo(0, 0);
-  };
-
-  const handleCategoryChange = (event: React.ChangeEvent<{ value: unknown }>) => {
-    dispatch(setCategory(event.target.value as string));
-  };
-
-  const handlePriceRangeChange = (event: Event, newValue: number | number[]) => {
-    dispatch(setPriceRange(newValue as [number, number]));
-  };
-
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    dispatch(setSearchQuery(event.target.value));
   };
 
   const sortProducts = (products: Product[]) => {
