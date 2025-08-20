@@ -3,6 +3,8 @@ import { AppBar, Toolbar, Typography, Button, InputBase, Badge } from '@mui/mate
 import { styled, alpha } from '@mui/material/styles';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import SearchIcon from '@mui/icons-material/Search';
+import { useAppDispatch } from '../hooks';
+import { setSearchQuery } from '../features/productsSlice';
 import { Link } from 'react-router-dom';
 
 const Search = styled('div')(({ theme }) => ({

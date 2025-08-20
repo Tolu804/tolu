@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   Container, 
-  Grid, 
   Typography, 
   Box,
   Pagination,
@@ -13,7 +12,9 @@ import {
   Slider,
   Paper
 } from '@mui/material';
+import { Grid } from '../components/Grid';
 import ProductCard from '../components/ProductCard';
+import { Product } from '../data/mockProducts';
 
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../hooks';
@@ -21,9 +22,11 @@ import { fetchProducts, setCategory, setPriceRange, setSearchQuery } from '../fe
 
 const Products = () => {
   const dispatch = useAppDispatch();
-  const { filteredItems, loading } = useAppSelector(state => state.products);
+  const { filteredItems, loading, filters } = useAppSelector(state => state.products);
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState('default');
+  
+  const { category, priceRange } = filters;
 
   useEffect(() => {
     dispatch(fetchProducts());
@@ -69,8 +72,8 @@ const Products = () => {
         Our Products
       </Typography>
 
-      <Grid container spacing={4}>
-        <Grid item xs={12} md={3}>
+      <Grid container spacing={4} component="div">
+        <Grid item xs={12} md={3} component="div">
           <Paper elevation={3} sx={{ p: 2 }}>
             <Typography variant="h6" sx={{ mb: 2 }}>
               Filters
@@ -96,7 +99,7 @@ const Products = () => {
               <Typography gutterBottom>Price Range</Typography>
               <Slider
                 value={priceRange}
-                onChange={(_e, newValue) => setPriceRange(newValue as number[])}
+                onChange={(_e, newValue) => setPriceRange(newValue as [number, number])}
                 valueLabelDisplay="auto"
                 min={0}
                 max={500}

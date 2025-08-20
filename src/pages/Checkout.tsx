@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Container,
   Typography,
-  Grid,
   Paper,
   TextField,
   Button,
@@ -16,6 +15,7 @@ import {
   FormControl,
   FormLabel,
 } from '@mui/material';
+import { Grid } from '../components/Grid';
 
 const steps = ['Shipping Address', 'Payment Method', 'Review Order'];
 

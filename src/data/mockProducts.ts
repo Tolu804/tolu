@@ -19,6 +19,7 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  // New Gaming and Tech Products
   {
     id: 1,
     name: "Smart Watch Pro X",

@@ -2,7 +2,6 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import {
   Container,
-  Grid,
   Typography,
   Box,
   Button,
@@ -11,6 +10,9 @@ import {
   Divider,
   TextField,
 } from '@mui/material';
+import { Grid } from '../components/Grid';
+import { useAppSelector } from '../hooks';
+import { GridProps } from '../types';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 
 const ProductDetails = () => {
@@ -48,8 +50,8 @@ const ProductDetails = () => {
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-      <Grid container spacing={4}>
-        <Grid item xs={12} md={6}>
+      <Grid container spacing={4} component="div">
+        <Grid item xs={12} md={6} component="div">
           <Paper elevation={3}>
             <img 
               src={product.image} 

@@ -2,13 +2,14 @@ import React from 'react';
 import {
   Container,
   Typography,
-  Grid,
   Paper,
   Box,
   Button,
   Divider,
   TextField,
 } from '@mui/material';
+import { Grid } from '../components/Grid';
+import { GridProps } from '../types';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 const Cart = () => {
@@ -45,8 +46,8 @@ const Cart = () => {
         Shopping Cart
       </Typography>
 
-      <Grid container spacing={4}>
-        <Grid item xs={12} md={8}>
+      <Grid container spacing={4} component="div">
+        <Grid item xs={12} md={8} component="div">
           {cartItems.map((item) => (
             <Paper
               key={item.id}
@@ -90,7 +91,7 @@ const Cart = () => {
           ))}
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} md={4} component="div">
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
               Order Summary
