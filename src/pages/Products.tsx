@@ -18,7 +18,7 @@ import { Product } from '../data/mockProducts';
 
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { fetchProducts, setCategory, setPriceRange, setSearchQuery } from '../features/productsSlice';
+import { fetchProducts, setCategory, setPriceRange } from '../features/productsSlice';
 
 const Products = () => {
   const dispatch = useAppDispatch();

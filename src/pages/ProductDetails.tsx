@@ -11,8 +11,6 @@ import {
   TextField,
 } from '@mui/material';
 import { Grid } from '../components/Grid';
-import { useAppSelector } from '../hooks';
-import { GridProps } from '../types';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 
 const ProductDetails = () => {

@@ -9,7 +9,6 @@ import {
   TextField,
 } from '@mui/material';
 import { Grid } from '../components/Grid';
-import { GridProps } from '../types';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 const Cart = () => {
